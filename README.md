@@ -11,6 +11,10 @@ The same readings at a glance in the menu bar, even with the window closed:
 
 <img src="docs/menu-bar.png" width="643" alt="The macOS menu bar showing CPU 3.98 GHz, GPU TEMP 75°C, GPU 0% and RAM 33%">
 
+Click it for a quick look at everything:
+
+<img src="docs/quick-panel.png" width="528" alt="The quick panel under the menu bar, with CPU, GPU, memory, disk and network readings and buttons to open or quit Pulse">
+
 ## What it shows
 
 | Panel | Readings |

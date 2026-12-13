@@ -33,6 +33,10 @@ struct DashboardView: View {
 
     @ToolbarContentBuilder private var controls: some ToolbarContent {
         @Bindable var monitor = monitor
+        if let powerMode = monitor.powerMode {
+            ToolbarItem { PowerModeMenu(current: powerMode) }
+            ToolbarSpacer(.fixed)
+        }
         ToolbarItem {
             Picker("Update every", selection: $monitor.interval) {
                 ForEach(Monitor.intervals, id: \.self) { seconds in

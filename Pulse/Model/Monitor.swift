@@ -25,6 +25,9 @@ final class Monitor {
     private(set) var downloadHistory: [HistoryPoint] = []
     private(set) var uploadHistory: [HistoryPoint] = []
 
+    /// `nil` when this Mac has no driver for it.
+    private(set) var powerMode: PowerMode?
+
     var isPaused = false
 
     /// Seconds between updates. The choice is remembered between launches.
@@ -55,8 +58,15 @@ final class Monitor {
             // Reading continues while paused, so the first update after resuming covers one interval.
             guard let snapshot = await hub.read() else { continue }
             current = snapshot
+            updatePowerMode()
             if !isPaused { record(snapshot) }
         }
+    }
+
+    private func updatePowerMode() {
+        let mode = Sysctl.int32(PowerMode.setting).map { PowerMode(value: Int($0)) }
+        // Assigning an equal value would still redraw the toolbar, and that closes an open menu.
+        if mode != powerMode { powerMode = mode }
     }
 
     private func record(_ snapshot: Snapshot) {

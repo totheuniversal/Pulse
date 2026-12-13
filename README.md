@@ -28,11 +28,25 @@ Click it for a quick look at everything:
 - Updates every 0.25, 0.5, 1 or 2 seconds. Press Space to pause the window.
 - Each chart covers the last 60 seconds. Point at a chart or a core for exact values.
 - The menu bar shows CPU clock, temperature, GPU and memory, and stays live when the window is closed.
-- Built with SwiftUI and Liquid Glass, in light and dark mode. No dependencies, no root access, no extra drivers.
+- Built with SwiftUI and Liquid Glass, in light and dark mode. No dependencies, and no root access or extra
+  drivers needed for the readings.
+
+## CPU power mode
+
+On Macs with the third-party HybridPM driver, the toolbar has a menu that sets the processor's energy preference:
+
+| Mode | `debug.hybridpm.epp` |
+|---|---|
+| **Fast** | 0 |
+| **Balanced** | 128 |
+| **Power saving** | 192 |
+
+A value set outside Pulse appears as **Custom**. macOS asks for an administrator password in its own window, and Pulse
+never sees it. Pulse does not reapply the mode after a restart. Without the driver, the menu is hidden.
 
 ## Install
 
-1. Download `Pulse-1.0.dmg` from the [latest release](https://github.com/totheuniversal/Pulse/releases/latest).
+1. Download the `.dmg` file from the [latest release](https://github.com/totheuniversal/Pulse/releases/latest).
 2. Open it and drag **Pulse** onto **Applications**.
 3. Open Pulse from Applications. macOS blocks it the first time, because the app is not notarized by Apple.
    To allow it, go to **System Settings → Privacy & Security** and click **Open Anyway**.

@@ -9,6 +9,13 @@ enum Sysctl {
         return String(decoding: bytes.prefix { $0 != 0 }, as: UTF8.self)
     }
 
+    static func int32(_ name: String) -> Int32? {
+        var value: Int32 = 0
+        var size = MemoryLayout<Int32>.size
+        guard sysctlbyname(name, &value, &size, nil, 0) == 0 else { return nil }
+        return value
+    }
+
     static func integer(_ name: String) -> Int64? {
         var value: Int64 = 0
         var size = MemoryLayout<Int64>.size

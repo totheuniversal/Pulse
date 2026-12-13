@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Built products
+/Pulse.app
+/build/
+DerivedData/
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate

@@ -30,10 +30,19 @@ Click it for a quick look at everything:
 - The menu bar shows CPU clock, temperature, GPU and memory, and stays live when the window is closed.
 - Built with SwiftUI and Liquid Glass, in light and dark mode. No dependencies, no root access, no extra drivers.
 
+## Install
+
+1. Download `Pulse-1.0.dmg` from the [latest release](https://github.com/totheuniversal/Pulse/releases/latest).
+2. Open it and drag **Pulse** onto **Applications**.
+3. Open Pulse from Applications. macOS blocks it the first time, because the app is not notarized by Apple.
+   To allow it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+To start Pulse with your Mac, add it in **System Settings → General → Login Items**.
+
 ## Requirements
 
 - macOS 26 or later
-- Xcode 26 or later, to build it
+- Xcode 26 or later, only if you build it yourself
 
 Pulse was built and tested on an Intel Mac. It also compiles for Apple silicon but has not been tested there, and
 its CPU clock, power and CPU temperature readings use Intel-only sources.
@@ -47,6 +56,8 @@ Open `Pulse.xcodeproj` in Xcode and press Run, or build from the command line:
 xcodebuild -project Pulse.xcodeproj -scheme Pulse -configuration Release -derivedDataPath build
 open build/Build/Products/Release/Pulse.app
 ```
+
+To make the installer, run `./scripts/make-dmg.sh`. It writes `dist/Pulse-<version>.dmg`.
 
 ## Where the numbers come from
 
@@ -78,4 +89,6 @@ Pulse/
   Sensors/         One sampler per subsystem, and the C bridge to IOReport and the SMC
   Model/           Live state and the last minute of history
   Views/           Panels, charts and the menu bar
+scripts/
+  make-dmg.sh      Builds the installer
 ```

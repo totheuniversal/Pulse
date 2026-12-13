@@ -4,6 +4,7 @@
 # Built products
 /Pulse.app
 /build/
+/dist/
 DerivedData/
 
 # Xcode user state
